@@ -1,0 +1,4 @@
+interface:
+  display_name: "3x-ui 一键部署"
+  short_description: "自动部署可直接使用的 3x-ui 与多客户端订阅中心"
+  default_prompt: "使用 $3xui-oneclick-deployer 在目标 Linux 服务器上一键部署完整的 3x-ui、节点和订阅中心，并验证可用。"
