@@ -11,6 +11,9 @@ PANEL_USER=${PANEL_USER:-admin}
 PANEL_PASSWORD=${PANEL_PASSWORD:-$(openssl rand -base64 18 | tr -d '/+=' | head -c 18)}
 ADMIN_PASSWORD=${ADMIN_PASSWORD:-123321}
 ENV_FILE=/etc/x-ui/custom/deployment.env
+SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+REPO_ROOT=$(cd -- "$SCRIPT_DIR/../../.." && pwd)
+FIXED_UPSTREAM="$REPO_ROOT/upstream/3x-ui-v3.6.0"
 
 [[ $EUID -eq 0 ]] || { echo "Run as root."; exit 1; }
 
@@ -46,9 +49,10 @@ else
 fi
 
 if ! command -v x-ui >/dev/null && [[ ! -x /usr/local/x-ui/x-ui ]]; then
+  [[ -f "$FIXED_UPSTREAM/install.sh" ]] || { echo "Fixed 3x-ui v3.6.0 source snapshot is missing."; exit 1; }
   XUI_NONINTERACTIVE=1 XUI_USERNAME="$PANEL_USER" XUI_PASSWORD="$PANEL_PASSWORD" \
     XUI_PANEL_PORT="$PANEL_PORT" XUI_WEB_BASE_PATH="$PANEL_PATH" XUI_SSL_MODE=none \
-    bash <(curl -Ls https://raw.githubusercontent.com/mhsanaei/3x-ui/master/install.sh)
+    bash "$FIXED_UPSTREAM/install.sh" v3.6.0
 fi
 XUI_BIN=$(command -v x-ui || echo /usr/local/x-ui/x-ui)
 XRAY_BIN=$(find /usr/local/x-ui -type f -name xray -perm -111 | head -1)
@@ -105,9 +109,9 @@ rm -f "$COOKIE"
 systemctl restart x-ui
 
 docker rm -f subconverter >/dev/null 2>&1 || true
-docker run -d --name subconverter --restart always -p 127.0.0.1:25500:25500 tindy2013/subconverter:latest >/dev/null
+docker run -d --name subconverter --restart always -p 127.0.0.1:25500:25500 \
+  tindy2013/subconverter@sha256:9fd004f00e90a7f67631f4d9a3f435c95b0fe58e7afdce8b8c6ca28c92826632 >/dev/null
 
-SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 python3 "$SCRIPT_DIR/render_assets.py" \
   --output /www/wwwroot/subcenter --host "$(curl -4fsS https://api.ipify.org || hostname -I | awk '{print $1}')" \
   --public-port "$PUBLIC_PORT" --sub-port "$SUB_PORT" --sub-id "$SUB_ID" \

@@ -2,6 +2,8 @@
 
 本项目将定制版 3x-ui 节点订阅系统封装为 AI 可以直接读取和执行的 Codex Skill，可在新的 Linux 服务器上完成全自动部署，无需进入后台手动创建节点或配置订阅。
 
+本仓库已完整纳入官方 3x-ui `v3.6.0` 源码快照，并固定在上游提交 `c377dca27c23549cdf84e0ffd2d287a16bee577c`。部署过程不会再读取官方 `master` 最新代码，因此官方后续更新不会自动改变本项目的安装结果。
+
 ## 主要功能
 
 - 自动安装并配置 3x-ui 面板
@@ -15,6 +17,8 @@
 - 支持所有订阅用户的每月总流量统计
 - 自动生成 UUID、Reality 密钥、订阅 ID、访问路径和登录密码
 - 部署完成后自动检查服务、端口和订阅接口
+- 固定使用仓库内的 3x-ui v3.6.0 源码，不跟随官方版本自动变化
+- 固定 Subconverter Docker 镜像摘要，不使用会变化的 `latest` 标签
 
 ## AI Skill
 
@@ -45,3 +49,12 @@ sudo bash skills/3xui-oneclick-deployer/scripts/deploy.sh
 ```
 
 每次全新安装都会生成独立的节点凭据和密钥。本仓库不包含任何线上服务器的真实密码、UUID 或 Reality 私钥。
+
+## 固定源码信息
+
+- 基础项目：[MHSanaei/3x-ui](https://github.com/MHSanaei/3x-ui)
+- 固定版本：`v3.6.0`
+- 固定提交：`c377dca27c23549cdf84e0ffd2d287a16bee577c`
+- 源码目录：`upstream/3x-ui-v3.6.0`
+
+以后只有主动修改本仓库、完成测试并发布新版本时，系统代码才会发生变化。

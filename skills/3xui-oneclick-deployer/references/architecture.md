@@ -1,5 +1,11 @@
 # Packaged Architecture
 
+## Fixed source baseline
+
+The complete MHSanaei/3x-ui `v3.6.0` source tree is vendored at `upstream/3x-ui-v3.6.0`, fixed to commit `c377dca27c23549cdf84e0ffd2d287a16bee577c`. Deployment never reads upstream `master`. Upstream code changes enter this project only through an intentional update, validation, and a new release.
+
+The installer explicitly requests the upstream `v3.6.0` release archive. Subconverter is pinned to multi-architecture image digest `sha256:9fd004f00e90a7f67631f4d9a3f435c95b0fe58e7afdce8b8c6ca28c92826632`; it never uses the mutable `latest` tag.
+
 - Public Nginx port: `2053` by default.
 - Internal 3x-ui panel: `127.0.0.1:2054`.
 - Native 3x-ui subscription service: `2096`.
