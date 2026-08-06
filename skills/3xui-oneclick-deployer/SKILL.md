@@ -5,7 +5,7 @@ description: Deploy and verify a complete ready-to-use 3x-ui node system on a fr
 
 # 3x-ui One-click Deployer
 
-Deploy the packaged system with `scripts/deploy.sh`. It uses the immutable `upstream/3x-ui-v3.6.0` source snapshot bundled in this repository instead of upstream `master`. Do not manually recreate panel settings unless the script reports a failed validation.
+Deploy the packaged system with `scripts/deploy.sh`. It uses the immutable `upstream/3x-ui-v3.6.0` source snapshot bundled in this repository instead of upstream `master`. The subscription center, client links, sidebar entry, gate controls, and traffic statistics are packaged features/assets; the script must enable, initialize, and wire those existing features, not build a separate replacement subscription system. Do not manually recreate panel settings unless the script reports a failed validation.
 
 ## Workflow
 
@@ -35,7 +35,7 @@ sudo PANEL_USER=admin PANEL_PASSWORD='strong-password' \
 - Install only the bundled 3x-ui v3.6.0 snapshot at upstream commit `c377dca27c23549cdf84e0ffd2d287a16bee577c`.
 - Bind subconverter to localhost only.
 - Keep the public panel and subscription center on one Nginx port.
-- Add the subscription-center entry to the 3x-ui sidebar.
+- Enable and initialize the packaged subscription-center feature and add its entry to the 3x-ui sidebar.
 - Preserve existing installations by creating timestamped backups before changes.
 - Never copy secrets from another server or commit `/root/3xui-deployment.txt`.
 
